@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 function App() {
   const [count, setCount] = useState(0) 
-
+  const user = useMemo(() => ({name: "Muhammad Ali", age: 23}), [])
+  
   const logCount = useCallback((count) => {
-    console.log(`You clicked ${count} times.`)
-  }, [])
+    console.log(`${user.name} clicked ${count} times.`)
+  }, [user])
 
   useEffect(() => {
     logCount(count)

@@ -1,11 +1,15 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function App() {
   const [count, setCount] = useState(0) 
 
-  useEffect(() => {
+  const logCount = useCallback((count) => {
     console.log(`You clicked ${count} times.`)
-  }, [count])
+  }, [])
+
+  useEffect(() => {
+    logCount(count)
+  }, [count, logCount])
 
   return (
     <div>

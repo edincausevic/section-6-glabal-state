@@ -3,6 +3,9 @@ import { createBrowserRouter } from "react-router-dom";
 import NotFountPage from "../pages/NotFoundPage"
 import Auth from "../pages/Auth";
 import Quiz from "../pages/Quiz";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import ErrorPage from "../pages/ErrorPage"
 
 export const routes = createBrowserRouter([
   {
@@ -15,7 +18,16 @@ export const routes = createBrowserRouter([
     path: '/auth',
     element: <Auth/>,
     children: [
-      
+      {
+        path: "login",
+        element: <Login/>,
+        errorElement: <ErrorPage/>
+      },
+      {
+        path: "register",
+        element: <Register/>,
+        errorElement: <ErrorPage/>
+      }
     ]
   },
 

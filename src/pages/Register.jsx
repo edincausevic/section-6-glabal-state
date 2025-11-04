@@ -1,8 +1,13 @@
 import React, {  } from 'react';
 import { Link } from 'react-router-dom';
 
+import Form from "../components/Form/Form"
+
 const Register = () => {
 
+  const handleRegister = () => {
+    alert('register')
+  }
 
   return (
     <div className="md:w-1/2 flex items-center justify-center p-8 bg-gray-800">
@@ -21,8 +26,42 @@ const Register = () => {
           </Link>
         </div>
 
-       
-          <form  className="space-y-6">
+        <div className="space-y-6">
+          <Form
+            loadSchema="/data/register_form_schema.json"
+            onSubmit={handleRegister}
+          >
+
+            <div className="flex items-center">
+              <input
+                id="terms"
+                type="checkbox"
+                name='terms'
+                className="h-4 w-4 text-indigo-500 focus:ring-indigo-500 border-gray-700 rounded bg-gray-700"
+                required
+              />
+              <label htmlFor="terms" className="ml-2 block text-sm text-gray-300">
+                I agree to the{' '}
+                <a href="#" className="text-indigo-400 hover:text-indigo-300">
+                  Terms
+                </a>{' '}
+                and{' '}
+                <a href="#" className="text-indigo-400 hover:text-indigo-300">
+                  Privacy Policy
+                </a>
+              </label>
+            </div>
+            <button
+              type="submit"
+              className="w-full mt-6 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors"
+            >
+              Create account
+            </button>
+          </Form>
+
+        </div>
+
+          {/* <form  className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label htmlFor="first-name" className="block text-sm font-medium text-gray-300 mb-1">
@@ -99,7 +138,7 @@ const Register = () => {
             >
               Create account
             </button>
-          </form>
+          </form> */}
     
       </div>
     </div>

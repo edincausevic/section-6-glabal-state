@@ -4,12 +4,11 @@ import Button from "./Button"
 import Select from "./Select"
 import Range from "./Range"
 import Checkbox from "./Checkbox"
-import { useLocation, useNavigate, useNavigation, useParams, useSearchParams } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 
 
 export default function Form(props) {
   const { 
-    id,
     onSubmit,
     resetForm,
     onChange, 
@@ -65,7 +64,7 @@ export default function Form(props) {
 
     const formData = extractFormData()
 
-    if(onSubmit) onSubmit(formData.urlSearchParams)
+    if(onSubmit) onSubmit(formData)
 
     if(useUrlSearchParamsOnSubmit) addSearchParamsToURL(formData.urlSearchParams)
     //console.log('handleSubmit', formData)
@@ -116,9 +115,6 @@ export default function Form(props) {
   // RESET FORM
   useEffect(() => {
     if(resetForm) {
-      // see why it doesnt work sometimes, if you dont reload a page after save///
-      /////////////////////////// ////// /////////////
-      // solution: add prop formHeader is add button as jsx to it -> resent from inside
       // reset form by removing search params
       if(useUrlSearchParamsOnChange || useUrlSearchParamsOnSubmit) {
         // remove search params from the url

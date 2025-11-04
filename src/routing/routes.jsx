@@ -10,12 +10,12 @@ export const routes = createBrowserRouter([
     element: <h1>Home</h1>
   },
 
-  // ATUH
+  // AUTH
   {
     path: '/auth',
     element: <Auth/>,
     children: [
-
+      
     ]
   },
 

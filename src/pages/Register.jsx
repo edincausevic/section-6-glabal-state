@@ -1,13 +1,22 @@
-import React, {  } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 import Form from "../components/Form/Form"
+import useFetch from '../hooks/useFetch';
 
 const Register = () => {
+  const { data: userData, loading, error, post, hideError } = useFetch()
 
-  const handleRegister = () => {
-    alert('register')
+  const handleRegister = (data) => {
+  
+    post('/api/register', data.objectData)
   }
+
+  useEffect(() => {
+    if(userData) {
+      console.log(userData)
+    }
+  }, [userData])
 
   return (
     <div className="md:w-1/2 flex items-center justify-center p-8 bg-gray-800">
@@ -51,11 +60,15 @@ const Register = () => {
                 </a>
               </label>
             </div>
+
+            {error && <div className='text-red-500 mb-4'>{error.error}</div>}
+
             <button
               type="submit"
+              disabled={loading}
               className="w-full mt-6 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors"
             >
-              Create account
+              {loading ? "Loading..." : "Create account"}
             </button>
           </Form>
 

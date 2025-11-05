@@ -6,6 +6,7 @@ import Quiz from "../pages/Quiz";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import ErrorPage from "../pages/ErrorPage"
+import Dashboard from "../pages/Dashboard";
 
 export const routes = createBrowserRouter([
   {
@@ -36,7 +37,11 @@ export const routes = createBrowserRouter([
     path: "/app",
     element: <Quiz/>,
     children: [
-
+      {
+        path: "dashboard",
+        element: <Dashboard/>,
+        errorElement: <ErrorPage/>
+      }
     ]
   },
 

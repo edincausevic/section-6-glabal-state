@@ -1,8 +1,16 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
 
 
 const Auth = () => {
+  const navigate = useNavigate()
 
+  useEffect(() => {
+
+    const token = localStorage.getItem('token')
+    if(token) navigate('/app/dashboard')
+
+  }, [navigate])
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-gray-900 text-gray-200">

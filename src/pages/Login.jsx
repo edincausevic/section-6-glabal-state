@@ -1,21 +1,25 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Form from '../components/Form/Form';
 import useFetch from '../hooks/useFetch';
+import { useUserContext } from '../context/UserContext';
 
 const Login = () => {
   const { data: userData, loading, error, post, hideError } = useFetch()
+  const { login } = useUserContext()
+  const navigate = useNavigate()
 
   const handleLogin = (data) => {
-    
+    hideError()
     post('/api/login', data.objectData)
   }
 
   useEffect(() => {
     if(userData) {
-      console.log(userData)
+      login(userData)
+      navigate('/app/dashboard')
     }
-  }, [userData])
+  }, [userData, login, navigate])
 
 
   return (
@@ -39,6 +43,7 @@ const Login = () => {
           <Form
             loadSchema={"/data/login_form_schema.json"}
             onSubmit={handleLogin}
+            onChange={hideError}
           >
 
           <div className="flex items-center justify-between">

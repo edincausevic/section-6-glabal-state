@@ -1,11 +1,14 @@
 import { RouterProvider } from "react-router-dom";
 import { routes } from "./routing/routes";
+import { UserContextProvider } from "./context/UserContext";
 
 
 function App() {
   
   return (
-    <RouterProvider router={routes}></RouterProvider>
+    <UserContextProvider>
+      <RouterProvider router={routes}></RouterProvider>
+    </UserContextProvider>
   );
 }
 

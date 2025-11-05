@@ -1,22 +1,26 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import Form from "../components/Form/Form"
 import useFetch from '../hooks/useFetch';
+import { useUserContext } from '../context/UserContext';
 
 const Register = () => {
   const { data: userData, loading, error, post, hideError } = useFetch()
+  const { login } = useUserContext()
+  const navigate = useNavigate()
 
   const handleRegister = (data) => {
-    
+    hideError()
     post('/api/register', data.objectData)
   }
 
   useEffect(() => {
     if(userData) {
-      console.log(userData)
+      login(userData)
+      navigate('/app/dashboard')
     }
-  }, [userData])
+  }, [userData, login, navigate])
 
   return (
     <div className="md:w-1/2 flex items-center justify-center p-8 bg-gray-800">
@@ -39,6 +43,7 @@ const Register = () => {
           <Form
             loadSchema="/data/register_form_schema.json"
             onSubmit={handleRegister}
+            onChange={hideError}
           >
 
             <div className="flex items-center">

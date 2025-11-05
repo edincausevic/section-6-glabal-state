@@ -1,12 +1,22 @@
-import React, {  } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Form from '../components/Form/Form';
+import useFetch from '../hooks/useFetch';
 
 const Login = () => {
+  const { data: userData, loading, error, post, hideError } = useFetch()
 
-  const handleLogin = () => {
-    alert('login')
+  const handleLogin = (data) => {
+    
+    post('/api/login', data.objectData)
   }
+
+  useEffect(() => {
+    if(userData) {
+      console.log(userData)
+    }
+  }, [userData])
+
 
   return (
     <div className="md:w-1/2 flex items-center justify-center p-8 bg-gray-800">
@@ -31,7 +41,7 @@ const Login = () => {
             onSubmit={handleLogin}
           >
 
-<div className="flex items-center justify-between">
+          <div className="flex items-center justify-between">
               <div className="flex items-center">
                 <input
                   id="remember_me"
@@ -48,12 +58,16 @@ const Login = () => {
                 Forgot password?
               </a>
             </div>
-            <button
-              type="submit"
-              className="w-full mt-6 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors"
-            >
-              Sign in
-            </button>
+
+            {error && <div className='text-red-500 mt-4'>{error.error}</div>}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full mt-6 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors"
+              >
+                {loading ? "Loading..." : "Sign in"}
+              </button>
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-700"></div>

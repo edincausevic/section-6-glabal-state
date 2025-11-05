@@ -8,7 +8,7 @@ const Register = () => {
   const { data: userData, loading, error, post, hideError } = useFetch()
 
   const handleRegister = (data) => {
-  
+    
     post('/api/register', data.objectData)
   }
 
@@ -61,7 +61,7 @@ const Register = () => {
               </label>
             </div>
 
-            {error && <div className='text-red-500 mb-4'>{error.error}</div>}
+            {error && <div className='text-red-500 mt-4'>{error.error}</div>}
 
             <button
               type="submit"

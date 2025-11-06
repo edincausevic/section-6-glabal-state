@@ -7,6 +7,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import ErrorPage from "../pages/ErrorPage"
 import Dashboard from "../pages/Dashboard";
+import _fetch from "../services/_fetch";
 
 export const routes = createBrowserRouter([
   {
@@ -41,7 +42,7 @@ export const routes = createBrowserRouter([
         path: "dashboard",
         element: <Dashboard/>,
         errorElement: <ErrorPage/>
-      }
+      },
     ]
   },
 

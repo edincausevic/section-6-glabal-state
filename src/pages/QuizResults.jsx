@@ -1,18 +1,31 @@
 import { useEffect } from "react";
 import useFetch from "../hooks/useFetch";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ThemeContextProvider } from "../context/ThemeCountext";
 import TopNav from "../components/Navigations/TopNav";
 import PageLoader from "../components/loaders/PageLoader";
 
 const QuizResults = () => {
   const {data: results, post: getResults} = useFetch()
+  const {data: quizResetRes, post: postResetQuiz } = useFetch()
   const params = useParams()
+  const navigate = useNavigate()
 
   useEffect(() => {
     getResults(`/api/results`, {quizId: params.id})
   }, [getResults, params])
 
+  const resetQuiz = () => {
+    postResetQuiz('/api/reset_quiz', {quizId: params.id})
+  }
+
+  // post('/api/block_question', {quizId: params.id, questionId: params.questionId})
+
+  useEffect(() => {
+    if(quizResetRes && quizResetRes.success) {
+      navigate('/app/dashboard')
+    }
+  }, [quizResetRes, navigate])
 
   if(!results) return <PageLoader/>
   return (
@@ -54,7 +67,7 @@ const QuizResults = () => {
           <Link to="/app/dashboard" className="cursor-pointer px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors">
             Try Another Quiz
           </Link>
-          <button  className="cursor-pointer px-8 py-3 border border-gray-600 text-gray-300 hover:bg-gray-800 font-medium rounded-lg transition-colors">
+          <button onClick={resetQuiz}  className="cursor-pointer px-8 py-3 border border-gray-600 text-gray-300 hover:bg-gray-800 font-medium rounded-lg transition-colors">
             Reset This Quiz
           </button>
         </div>

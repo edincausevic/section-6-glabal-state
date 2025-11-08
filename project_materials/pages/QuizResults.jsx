@@ -1,6 +1,6 @@
 const QuizResults = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0f172a] font-['Inter']">
+    <div className="min-h-screen flex flex-col bg-[#0f172a]">
         {/* Header */}
         
         <main style={{maxWidth: '900px'}} className="flex-grow container mx-auto px-4 py-6">

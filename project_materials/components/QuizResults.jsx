@@ -27,7 +27,7 @@ const QuizResults = () => {
 
   if(!results) return <PageLoader/>
   return (
-    <div className="min-h-screen flex flex-col bg-[#0f172a] font-['Inter']">
+    <div className="min-h-screen flex flex-col bg-[#0f172a]">
         {/* Header */}
         <TopNav/>
         

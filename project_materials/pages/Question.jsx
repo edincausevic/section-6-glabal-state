@@ -2,7 +2,7 @@
 
 const Question = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0f172a] font-['Inter']">
+    <div className="min-h-screen flex flex-col bg-[#0f172a]">
       {/* Quiz Header */}
       <header className="bg-[#1e293b] shadow-sm py-4 px-6">
         <div className="container mx-auto flex justify-between items-center">

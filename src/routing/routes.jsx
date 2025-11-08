@@ -8,6 +8,7 @@ import Register from "../pages/Register";
 import ErrorPage from "../pages/ErrorPage"
 import Dashboard from "../pages/Dashboard";
 import _fetch from "../services/_fetch";
+import Question from "../pages/Question";
 
 export const routes = createBrowserRouter([
   {
@@ -40,9 +41,9 @@ export const routes = createBrowserRouter([
     children: [
       {
         path: "dashboard",
-        element: <Dashboard/>,
+        element: <Dashboard/>, 
         errorElement: <ErrorPage/>
-      },
+      }, 
       {
         path: "quiz/:id",
         errorElement: <ErrorPage/>,
@@ -67,8 +68,21 @@ export const routes = createBrowserRouter([
       }, 
       {
         path: "quiz/:id/:questionId",
-        element: <>Question</>,
+        element: <Question/>,
         errorElement: <ErrorPage/>,
+        HydrateFallback: () => <div>Loading...</div>,
+        loader: async ({params}) => {
+
+          const response = _fetch('/api/question', {
+            method: "POST",
+            body: JSON.stringify({id: params.questionId, quizId: params.id})
+          }).then( res => res.json())
+          .then(data => data.activeQuestions)
+
+          const question = await response;
+
+          return question;
+        }
       },
       {
         path: "quiz/:id/results",

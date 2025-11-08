@@ -99,28 +99,28 @@ export default function handlePostRequest(endpoint, body, resolve, reject, creat
             case '/api/question':
                 if(data.quizId === 'general_knowledge') {
 
-                    const activeQuestions = db.generalKnowledge.find(question => question.id === data.id)
+                    const activeQuestion = db.generalKnowledge.find(question => question.id === data.id)
                             
                     resolve(createResponse({
-                        activeQuestions: activeQuestions,
+                        activeQuestion: activeQuestion,
                         success: true,
                     }, 200)); 
                 }
                 if(data.quizId === 'science_challenge') {
 
-                    const activeQuestions = db.scienceChallenge.find(question => question.id === data.id)
+                    const activeQuestion = db.scienceChallenge.find(question => question.id === data.id)
                             
                     resolve(createResponse({
-                        activeQuestions: activeQuestions,
+                        activeQuestion: activeQuestion,
                         success: true,
                     }, 200)); 
                 }
                 if(data.quizId === 'travel_geography') {
 
-                    const activeQuestions = db.travelGeography.find(question => question.id === data.id)
+                    const activeQuestion = db.travelGeography.find(question => question.id === data.id)
                             
                     resolve(createResponse({
-                        activeQuestions: activeQuestions,
+                        activeQuestion: activeQuestion,
                         success: true,
                     }, 200)); 
                 }

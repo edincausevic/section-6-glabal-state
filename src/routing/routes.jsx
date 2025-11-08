@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, redirect, useNavigate } from "react-router-dom";
 
 import NotFountPage from "../pages/NotFoundPage"
 import Auth from "../pages/Auth";
@@ -42,6 +42,38 @@ export const routes = createBrowserRouter([
         path: "dashboard",
         element: <Dashboard/>,
         errorElement: <ErrorPage/>
+      },
+      {
+        path: "quiz/:id",
+        errorElement: <ErrorPage/>,
+        loader: async ({params}) => {
+        
+          const response = _fetch('/api/all_quiz_questions', {
+            method: 'POST',
+            body: JSON.stringify({quizId: params.id})
+          }).then(res => res.json())
+          .then(data => data.data)
+
+          const questions = await response;
+
+          const firstUnfinshedQuestion = questions.find(question => !question.question.done)
+
+          if(firstUnfinshedQuestion) {
+            return redirect(`/app/quiz/${params.id}/${firstUnfinshedQuestion.id}`)
+          }else {
+            return redirect(`/app/quiz/${params.id}/results`)
+          }
+        }
+      }, 
+      {
+        path: "quiz/:id/:questionId",
+        element: <>Question</>,
+        errorElement: <ErrorPage/>,
+      },
+      {
+        path: "quiz/:id/results",
+        element: <>results</>,
+        errorElement: <ErrorPage/>,
       },
     ]
   },

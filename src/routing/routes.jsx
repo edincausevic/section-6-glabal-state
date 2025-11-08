@@ -1,4 +1,4 @@
-import { createBrowserRouter, redirect, useNavigate } from "react-router-dom";
+import { createBrowserRouter, redirect } from "react-router-dom";
 
 import NotFountPage from "../pages/NotFoundPage"
 import Auth from "../pages/Auth";
@@ -9,6 +9,7 @@ import ErrorPage from "../pages/ErrorPage"
 import Dashboard from "../pages/Dashboard";
 import _fetch from "../services/_fetch";
 import Question from "../pages/Question";
+import QuizResults from "../pages/QuizResults";
 
 export const routes = createBrowserRouter([
   {
@@ -86,7 +87,7 @@ export const routes = createBrowserRouter([
       },
       {
         path: "quiz/:id/results",
-        element: <>results</>,
+        element: <QuizResults/>,
         errorElement: <ErrorPage/>,
       },
     ]

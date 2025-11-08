@@ -1,10 +1,14 @@
 
 import { useEffect, useState } from "react";
-import { Link, useLoaderData } from "react-router-dom";
+import { Link, useLoaderData, useNavigate, useParams } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
 
 
 const Question = () => {
   const data = useLoaderData()
+  const { post } = useFetch()
+  const navigate = useNavigate()
+  const params = useParams()
   const [questionOptions, setQuestionOptions] = useState(null)
 
   useEffect(() => {
@@ -12,6 +16,28 @@ const Question = () => {
       setQuestionOptions(data.question.options)
     }
   }, [data])
+  
+
+  const selectOption = (selectedOption) => {
+    if(selectedOption.blocked) return
+
+    const newOptions = questionOptions.map(option => {
+      if(option.id === selectedOption.id) return {...option, selected: true, blocked: true}
+      else  return {...option, blocked: true}
+    })
+
+    setQuestionOptions(newOptions)
+
+    post('/api/question_answer', {quizId: params.id, questionId: params.questionId, answerId: selectedOption.id})
+  }
+
+  const goToNextQuestion = () => {
+    if(!data.nextQuestionId) {
+      navigate(`/app/quiz/${params.id}/results`)
+    }else {
+      navigate(`/app/quiz/${params.id}/${data.nextQuestionId}`)
+    }
+  }
 
 
   return (
@@ -110,7 +136,7 @@ const Question = () => {
             <button  className="mr-2 cursor-pointer px-6 py-3 bg-[#6366f1] hover:bg-[#4f46e5] text-white font-medium rounded-lg transition-colors flex items-center">
               Go Back
             </button>
-            <button   className="cursor-pointer px-6 py-3 bg-[#6366f1] hover:bg-[#4f46e5] text-white font-medium rounded-lg transition-colors flex items-center">
+            <button onClick={goToNextQuestion}  className="cursor-pointer px-6 py-3 bg-[#6366f1] hover:bg-[#4f46e5] text-white font-medium rounded-lg transition-colors flex items-center">
               Next Question
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />

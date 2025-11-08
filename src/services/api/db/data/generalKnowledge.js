@@ -12,7 +12,7 @@ export const generalKnowledge =
       "progress": 10
     },
     "question": {
-      "done": true,
+      "done": false,
       "category": "General Knowledge",
       "difficulty": "Easy",
       "text": "Which company developed the iPhone?",
@@ -83,7 +83,7 @@ export const generalKnowledge =
       "progress": 20
     },
     "question": {
-      "done": true,
+      "done": false,
       "category": "General Knowledge",
       "difficulty": "Easy",
       "text": "How many colors are there in a rainbow?",

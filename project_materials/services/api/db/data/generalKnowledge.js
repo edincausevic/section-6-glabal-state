@@ -12,7 +12,7 @@ export const generalKnowledge =
       "progress": 10
     },
     "question": {
-      "done": true,
+      "done": false,
       "category": "General Knowledge",
       "difficulty": "Easy",
       "text": "Which company developed the iPhone?",
@@ -23,28 +23,28 @@ export const generalKnowledge =
           "text": "Samsung",
           "correct": false,
           "selected": false,
-          "blocked": true
+          "blocked": false
         },
         {
           "id": "B",
           "text": "Apple",
           "correct": true,
-          "selected": true,
-          "blocked": true
+          "selected": false,
+          "blocked": false
         },
         {
           "id": "C",
           "text": "Google",
           "correct": false,
           "selected": false,
-          "blocked": true
+          "blocked": false
         },
         {
           "id": "D",
           "text": "Microsoft",
           "correct": false,
           "selected": false,
-          "blocked": true
+          "blocked": false
         }
       ]
     },
@@ -83,7 +83,7 @@ export const generalKnowledge =
       "progress": 20
     },
     "question": {
-      "done": true,
+      "done": false,
       "category": "General Knowledge",
       "difficulty": "Easy",
       "text": "How many colors are there in a rainbow?",
@@ -93,29 +93,29 @@ export const generalKnowledge =
           "id": "A",
           "text": "5",
           "correct": false,
-          "selected": true,
-          "blocked": true
+          "selected": false,
+          "blocked": false
         },
         {
           "id": "B",
           "text": "6",
           "correct": false,
           "selected": false,
-          "blocked": true
+          "blocked": false
         },
         {
           "id": "C",
           "text": "7",
           "correct": true,
           "selected": false,
-          "blocked": true
+          "blocked": false
         },
         {
           "id": "D",
           "text": "8",
           "correct": false,
           "selected": false,
-          "blocked": true
+          "blocked": false
         }
       ]
     },

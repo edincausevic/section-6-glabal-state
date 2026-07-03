@@ -30,7 +30,7 @@ export default function PageLoader ({
         className={`
           ${sizeClasses[size]} 
           ${colorClasses[color]}
-          border-4 border-t-transparent 
+          mt-60 border-4 border-t-transparent 
           rounded-full 
           animate-spin
         `}

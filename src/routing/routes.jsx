@@ -14,7 +14,7 @@ import QuizResults from "../pages/QuizResults";
 export const routes = createBrowserRouter([
   {
     path: "/",
-    element: <h1>Home</h1>
+    element: <h1>Home</h1>,
   },
 
   // AUTH

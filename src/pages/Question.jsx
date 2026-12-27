@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLoaderData, useNavigate, useParams } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+import { useCountdown } from "../hooks/useCountdown";
 
 
 const Question = () => {
@@ -10,13 +11,32 @@ const Question = () => {
   const navigate = useNavigate()
   const params = useParams()
   const [questionOptions, setQuestionOptions] = useState(null)
+const { secondsLeft, isFinished, reset, extend } = useCountdown()
+  const {data: blockRes, post: blockData } = useFetch()
 
   useEffect(() => {
     if(data) {
       setQuestionOptions(data.question.options)
+      reset()
     }
   }, [data])
   
+useEffect(() => {
+  if(isFinished) {
+    blockData('/api/block_question', {quizId: params.id, questionId: params.questionId})
+    if(data.nextQuestionId) navigate(`/app/quiz/${params.id}/${data.nextQuestionId}`)
+    else navigate(`/app/quiz/${params.id}/results`)
+  }
+}, [isFinished])
+
+  // const blockAllOptions = () => {
+  //   const newOptions = questionOptions.map(option => {
+  //     return {...option, blocked: true}
+  //   })
+
+  //   setQuestionOptions(newOptions)
+  // }
+
 
   const selectOption = (selectedOption) => {
     if(selectedOption.blocked) return
@@ -63,7 +83,7 @@ const Question = () => {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span className="text-xs font-medium text-white text-bold">00:00</span>
+              <span className="text-xs font-medium text-white text-bold">00:{secondsLeft}</span>
             </div>}
             <button className="cursor-pointer p-2 rounded-full hover:bg-gray-700">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -151,12 +171,12 @@ const Question = () => {
         <div className="container mx-auto">
           <h3 className="text-sm font-medium text-gray-400 mb-2">POWER-UPS</h3>
           <div className="flex space-x-3">
-            <button  className="cursor-pointer flex items-center space-x-2 px-4 py-2 bg-gray-700 rounded-lg">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-sm font-medium">+30 sec</span>
-            </button>
+<button onClick={extend} className="cursor-pointer flex items-center space-x-2 px-4 py-2 bg-gray-700 rounded-lg">
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+  <span className="text-sm font-medium">+30 sec</span>
+</button>
             <button className="cursor-pointer flex items-center space-x-2 px-4 py-2 bg-gray-700 rounded-lg">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

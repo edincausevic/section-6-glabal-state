@@ -5,14 +5,28 @@ import { Link } from "react-router-dom";
 import Animate from "../components/Animations/Animate";
 import TopNav from "../components/Navigations/TopNav";
 import { ThemeContextProvider } from "../context/ThemeCountext";
+import { useQuizDataContext } from "../context/QuizDataContext";
 
 
 const Dashboard = () => {
-   const { data, loading, get } = useFetch()
+   const { data, loading, get, setData } = useFetch()
+   const { quizData, setDashboardData} = useQuizDataContext()
 
    useEffect(() => {
-    get('/api/dashboard')
+
+    // if data exists localy in the global state of the context, load it from there
+    if(quizData.dashboard) setData(quizData.dashboard)
+    // load the data from the server
+    else get('/api/dashboard')
+
+    
    }, [get])
+
+   useEffect(() => {
+    // once data is loaded from the server save it to our global state context
+    setDashboardData(data)
+   }, [data])
+   
 
    if(loading) return <PageLoader/>
   return (
